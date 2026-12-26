@@ -96,3 +96,11 @@ document.querySelectorAll('video[data-hover-play]').forEach(v=>{const play=()=>{
 /* Smooth page transitions */
 if(!reduced)document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".html"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;e.preventDefault();document.body.style.transition='opacity .26s ease';document.body.style.opacity='0';setTimeout(()=>location.href=a.href,270)});
 })();
+
+/* UI/UX polish: skip link, nav state, external-link safety, collage marquee */
+(()=>{const main=document.querySelector('main');if(main&&!main.id)main.id='main';const skip=document.createElement('a');skip.className='skip-link';skip.href='#main';skip.textContent='Skip to content';document.body.prepend(skip);
+const brand=document.querySelector('.brand');if(brand)brand.innerHTML='<img src="damon.jpg" alt="" width="34" height="34" decoding="async"><span>Aaqil Mohamed</span>';
+const nav=document.querySelector('nav');const onNav=()=>nav&&nav.classList.toggle('scrolled',scrollY>24);addEventListener('scroll',onNav,{passive:true});onNav();
+document.querySelectorAll('a[href^="http"]').forEach(a=>{if(!a.href.includes(location.hostname)){a.rel='noopener noreferrer'}});
+const track=document.querySelector('.marquee-track');if(track){const w='MYSTIC FALLS ✦ DAMON ✦ CROWS ✦ THE RING ✦ BOURBON ✦ SALVATORE MANSION ✦ NEWSPAPER ✦ BLOOD MOON ✦ 107 MERGED PRS ✦ ';track.innerHTML=`<span>${w.repeat(2)}</span><span>${w.repeat(2)}</span>`}
+})();
