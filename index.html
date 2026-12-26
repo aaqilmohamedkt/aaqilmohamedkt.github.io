@@ -60,7 +60,7 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid rgba(255,110,95,.22
 @media(max-width:640px){nav{margin:10px 12px 0;padding:9px 12px;gap:8px}.brand{font-size:14px}.navlinks a{font-size:12px;padding:6px 8px}main{padding:30px 16px 56px}.hero{padding-top:16px}.avatar{width:88px;height:88px;font-size:38px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.moon{right:-120px;top:-120px}.bigstat h3{display:block;margin:8px 0 0}.cta a{flex:1;text-align:center;padding:13px 10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="style.css?v=7"><script src="site.js?v=7" defer></script></head>
+<link rel="stylesheet" href="style.css?v=8"><script src="site.js?v=8" defer></script></head>
 <body>
 <div class="hero-bg" aria-hidden="true"></div><video class="hero-video" data-src="mystic-falls-hero-loop.mp4" poster="hero2.webp" muted autoplay loop playsinline preload="none" aria-hidden="true"></video><div class="video-shade" aria-hidden="true"></div><canvas id="webgl" aria-hidden="true"></canvas>
 <style>#webgl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}body.webgl #webgl{opacity:1}</style><canvas id="webgl" aria-hidden="true"></canvas><div class="stars" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
@@ -121,7 +121,7 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid rgba(255,110,95,.22
 document.documentElement.classList.add('js');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Typing hero */
-(()=>{const el=document.getElementById('type');const words=['AI tools in public','open-source software','Rust tools that ship','products under a blood moon'];if(reduced)return;let w=0,i=words[0].length,del=false;function tick(){const word=words[w];el.textContent=word.slice(0,i);let wait=del?34:68;if(!del&&i===word.length){wait=1650;del=true}else if(del&&i===0){del=false;w=(w+1)%words.length;wait=380}else i+=del?-1:1;setTimeout(tick,wait)}setTimeout(tick,1900)})();
+(()=>{const el=document.getElementById('type');const words=['AI tools in public','open-source software','Rust tools that ship','products under a white moon'];if(reduced)return;let w=0,i=words[0].length,del=false;function tick(){const word=words[w];el.textContent=word.slice(0,i);let wait=del?34:68;if(!del&&i===word.length){wait=1650;del=true}else if(del&&i===0){del=false;w=(w+1)%words.length;wait=380}else i+=del?-1:1;setTimeout(tick,wait)}setTimeout(tick,1900)})();
 /* Scroll reveal + counters */
 function count(el){const end=+el.dataset.count;if(reduced){el.textContent=end;return}const t0=performance.now(),dur=1500;function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(end*e);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('[data-count]').forEach(count);if(e.target.dataset?.count)count(e.target);io.unobserve(e.target)}}),{threshold:.16});
@@ -132,7 +132,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduced){document.qu
 /* Rising embers (lightweight DOM, capped) */
 if(!reduced){const n=innerWidth<640?14:26;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='ember';const size=3+Math.random()*5;s.style.cssText=`left:${Math.random()*100}vw;width:${size}px;height:${size}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;document.body.appendChild(s)}}
 /* Real 3D scene — Three.js, lazy-loaded so first paint stays fast.
-   CSS blood moon / crows / fog remain as the fallback if WebGL or the CDN fails. */
+   CSS white moon / crows / fog remain as the fallback if WebGL or the CDN fails. */
 function initThree(){
  try{
   const canvas=document.getElementById('webgl');
