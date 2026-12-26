@@ -60,3 +60,55 @@ if(!reduced){
  if(!isHome)document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".html"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;e.preventDefault();document.body.style.transition='opacity .32s ease,transform .32s ease';document.body.style.opacity='0';document.body.style.transform='translateY(10px)';setTimeout(()=>location.href=a.href,330)});
 }
 })();
+
+/* ---- Effects layer ---- */
+(()=>{
+'use strict';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* Scroll progress bar */
+const bar=document.createElement('div');bar.className='progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+const onScroll=()=>{const h=document.documentElement;const max=h.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* Kinetic marquee after the hero */
+const hero=document.querySelector('.hero,.page-hero');
+if(hero&&!document.querySelector('.marquee')){const m=document.createElement('div');m.className='marquee';m.setAttribute('aria-hidden','true');const words='FOUNDER ✦ BUILDER ✦ OPEN SOURCE ✦ 107 MERGED PRS ✦ MYSTIC FALLS ✦ KERALA ✦ AI TOOLS ✦ RUST ✦ ';m.innerHTML=`<div class="marquee-track"><span>${words.repeat(2)}</span><span>${words.repeat(2)}</span></div>`;hero.after(m)}
+/* Morphing SVG blob backdrop */
+if(!reduced){const b=document.createElementNS('http://www.w3.org/2000/svg','svg');b.setAttribute('viewBox','0 0 200 200');b.classList.add('blob');b.setAttribute('aria-hidden','true');b.innerHTML='<path d="M45,-62C58,-52,68,-36,72,-18C76,0,74,20,64,36C54,52,36,64,16,69C-4,74,-28,72,-45,60C-62,48,-72,26,-73,3C-74,-20,-66,-44,-50,-57C-34,-70,-10,-72,8,-70C26,-68,32,-72,45,-62Z" transform="translate(100 100)"/>';document.body.appendChild(b);let t=0;(function morph(){t+=.008;b.style.transform=`rotate(${Math.sin(t)*24}deg) scale(${1+Math.sin(t*1.4)*.16},${1+Math.cos(t*1.1)*.2})`;requestAnimationFrame(morph)})()}
+/* Skeleton shimmer until load, then blur-up image reveal */
+document.querySelectorAll('.media-panel').forEach(p=>p.classList.add('skeleton'));
+addEventListener('load',()=>document.querySelectorAll('.skeleton').forEach(p=>setTimeout(()=>p.classList.remove('skeleton'),350)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.blur-up').forEach(el=>io.observe(el));
+/* Lightbox */
+const lb=document.createElement('div');lb.className='lightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Image preview');lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+document.querySelectorAll('[data-lightbox]').forEach(el=>el.addEventListener('click',()=>{lb.querySelector('img').src=el.dataset.lightbox;lb.querySelector('img').alt=el.alt||'Hero image';lb.classList.add('open')}));
+/* Hover-play videos (desktop), tap toggles on touch */
+document.querySelectorAll('video[data-hover-play]').forEach(v=>{const play=()=>{if(!v.src&&v.dataset.src){v.src=v.dataset.src;v.load()}v.play().catch(()=>{})};v.closest('.media-panel,div')?.addEventListener('pointerenter',()=>{if(fine)play()});v.closest('.media-panel,div')?.addEventListener('pointerleave',()=>{if(fine)v.pause()});v.addEventListener('click',()=>v.paused?play():v.pause())});
+/* Custom cursor + magnetic buttons (desktop only) */
+if(fine&&!reduced){const dot=document.createElement('div');dot.className='cursor-dot';const ring=document.createElement('div');ring.className='cursor-ring';document.body.append(dot,ring);let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;dot.style.transform=`translate(${x-3}px,${y-3}px)`},{passive:true});(function cur(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;ring.style.transform=`translate(${rx-ring.offsetWidth/2}px,${ry-ring.offsetHeight/2}px)`;requestAnimationFrame(cur)})();document.querySelectorAll('a,button,.card,.ring-item').forEach(el=>{el.addEventListener('pointerenter',()=>ring.classList.add('grow'));el.addEventListener('pointerleave',()=>ring.classList.remove('grow'))});document.querySelectorAll('.cta a,nav .navlinks a').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.32}px)`});el.addEventListener('pointerleave',()=>el.style.transform='')})}
+/* Split-text reveal on section headings */
+document.querySelectorAll('h2').forEach(h=>{if(h.children.length)return;h.innerHTML=[...h.textContent].map(c=>`<span class="split-char">${c===' '?'&nbsp;':c}</span>`).join('')});
+/* Lenis smooth scroll + GSAP scrollytelling (lazy, graceful fallback) */
+if(reduced)return;
+const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const boot=async()=>{
+ try{
+  if(!window.gsap)await load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js');
+  if(!window.ScrollTrigger)await load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
+  gsap.registerPlugin(ScrollTrigger);
+  try{await load('https://unpkg.com/lenis@1.1.14/dist/lenis.min.js');if(window.Lenis){const lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){e.preventDefault();lenis.scrollTo(target,{offset:-84})}}))}}catch(e){}
+  gsap.utils.toArray('h2 .split-char').length&&gsap.utils.toArray('h2').forEach(h=>gsap.from(h.querySelectorAll('.split-char'),{y:26,opacity:0,rotateX:-70,stagger:.035,duration:.7,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
+  gsap.to('.hero-bg,.hero-video',{yPercent:14,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom top',scrub:1.2}});
+  gsap.to('.moon',{y:180,x:-40,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom top',scrub:1.4}});
+  if(hero)gsap.to(hero,{opacity:.25,y:-50,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:1}});
+  gsap.utils.toArray('.expand-video').forEach(v=>gsap.fromTo(v,{scale:.84,clipPath:'inset(8% 10% 8% 10% round 32px)'},{scale:1,clipPath:'inset(0% 0% 0% 0% round 24px)',ease:'none',scrollTrigger:{trigger:v,start:'top 92%',end:'top 32%',scrub:1}}));
+  gsap.utils.toArray('.bigstat').forEach(s=>gsap.fromTo(s,{scale:.94},{scale:1,ease:'none',scrollTrigger:{trigger:s,start:'top 95%',end:'top 45%',scrub:1}}));
+  /* Horizontal PR scroll-jacking on desktop; native drag/swipe on mobile */
+  if(innerWidth>900)document.querySelectorAll('.pr-section').forEach(sec=>{const track=sec.querySelector('.pr-scroll');if(!track)return;ScrollTrigger.create({trigger:sec,start:'top 18%',end:'+='+(track.scrollWidth-track.clientWidth+400),pin:true,scrub:1,anticipatePin:1,onUpdate:self=>{track.scrollLeft=self.progress*(track.scrollWidth-track.clientWidth)}})});
+ }catch(e){}
+};
+if('requestIdleCallback'in window)requestIdleCallback(boot,{timeout:2600});else setTimeout(boot,800);
+})();
