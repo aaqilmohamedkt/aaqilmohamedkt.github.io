@@ -51,7 +51,7 @@ if(!reduced){
  const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
  const go=()=>load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(()=>load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js')).then(()=>{
   gsap.registerPlugin(ScrollTrigger);
-  if(!isHome){gsap.from('nav',{y:-46,opacity:0,duration:.9,ease:'power3.out'});gsap.from('.page-hero > *',{y:44,opacity:0,duration:1,stagger:.09,ease:'power3.out',clearProps:'all'})}
+  if(!isHome){gsap.from('nav',{y:-46,opacity:0,duration:.9,ease:'power3.out'});gsap.from('.page-hero > *',{y:24,duration:1,stagger:.09,ease:'power3.out',clearProps:'all'})}
   gsap.utils.toArray('.pr-card').forEach((c,i)=>gsap.from(c,{y:56,opacity:0,rotateY:-14,duration:.8,delay:(i%4)*.08,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 94%'}}));
   gsap.utils.toArray('.ring-wrap').forEach(w=>gsap.from(w,{scale:.86,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:w,start:'top 90%'}}));
  }).catch(()=>{});
