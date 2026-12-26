@@ -6,7 +6,7 @@
 document.documentElement.classList.add('js');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const FAST_VIDEO='damon-series-scene-hero-loop-web.mp4';
+const FAST_VIDEO='damon-bw-white-moon-hero-loop-web.mp4';
 /* Swap heavy media for fast assets + Damon avatar/brand (replaces heart logo) */
 document.querySelectorAll('video').forEach(v=>{v.poster='hero2.webp';if(v.dataset.src)v.dataset.src=FAST_VIDEO;if(v.src&&v.src.includes('mystic-falls'))v.src=FAST_VIDEO});
 document.querySelectorAll('img[data-lightbox]').forEach(img=>{img.src='hero2.webp';img.dataset.lightbox='hero2.webp'});
@@ -27,16 +27,16 @@ const social=[['github.com','github'],['x.com','x'],['linkedin.com','linkedin'],
 function socialLogo(a,box){const hit=social.find(([d])=>a.href.includes(d));if(!hit||!box)return false;const img=document.createElement('img');img.src=`https://cdn.simpleicons.org/${hit[1]}/ffffff`;img.alt='';img.width=27;img.height=27;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.remove()};box.textContent='';box.appendChild(img);return true}
 document.querySelectorAll('.ring-item').forEach(a=>socialLogo(a,a.querySelector('.logo')));
 /* Project logos: custom inline SVG per project */
-const svg=inner=>`<svg viewBox="0 0 24 24" fill="none" stroke="#ff8a76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const svg=inner=>`<svg viewBox="0 0 24 24" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const projectLogos={
- 'Claude Limit Saver':svg('<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="rgba(255,107,94,.25)"/>'),
+ 'Claude Limit Saver':svg('<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="rgba(255,255,255,.22)"/>'),
  'CrowVector':svg('<circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="M7 7l10 .6M6.4 8l2.4 7.6M17.4 10l-5.6 6"/>'),
  'FollowBack Checker':svg('<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/>'),
  'Free Models Universe':svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/>'),
  'Aaqil AI dashboard':svg('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M14 17h6M17 14v6"/>'),
  'Menu Scanner':svg('<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>'),
  'Movie Tinder':svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/>'),
- 'BFF Side Quest':svg('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z" fill="rgba(255,107,94,.25)"/>'),
+ 'BFF Side Quest':svg('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z" fill="rgba(255,255,255,.22)"/>'),
  'BFF Newsletter':svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'),
  'BazaarKart':svg('<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>'),
  'Restaurant websites':svg('<path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11M17 3c-1.8 1.6-2.6 4-2.6 6.4 0 2 .9 3.1 2.6 3.1V21M17 3v9.5"/>'),
@@ -102,8 +102,11 @@ if(!reduced)document.addEventListener('click',e=>{const a=e.target.closest('a[hr
 const brand=document.querySelector('.brand');if(brand)brand.innerHTML='<img src="damon.jpg" alt="" width="34" height="34" decoding="async"><span>Aaqil Mohamed</span>';
 const nav=document.querySelector('nav');const onNav=()=>nav&&nav.classList.toggle('scrolled',scrollY>24);addEventListener('scroll',onNav,{passive:true});onNav();
 document.querySelectorAll('a[href^="http"]').forEach(a=>{if(!a.href.includes(location.hostname)){a.rel='noopener noreferrer'}});
-const track=document.querySelector('.marquee-track');if(track){const w='MYSTIC FALLS ✦ DAMON ✦ CROWS ✦ THE RING ✦ BOURBON ✦ SALVATORE MANSION ✦ NEWSPAPER ✦ BLOOD MOON ✦ 107 MERGED PRS ✦ ';track.innerHTML=`<span>${w.repeat(2)}</span><span>${w.repeat(2)}</span>`}
+const track=document.querySelector('.marquee-track');if(track){const w='MYSTIC FALLS ✦ DAMON ✦ CROWS ✦ THE RING ✦ BOURBON ✦ SALVATORE MANSION ✦ NEWSPAPER ✦ WHITE MOON ✦ 107 MERGED PRS ✦ ';track.innerHTML=`<span>${w.repeat(2)}</span><span>${w.repeat(2)}</span>`}
 })();
 
 /* Monochrome: white moon, silver 3D, no red anywhere */
 (()=>{const s=document.createElement('style');s.textContent='#webgl,canvas{filter:grayscale(1) contrast(1.06)!important}img,video{filter:grayscale(1) contrast(1.05)}';document.head.appendChild(s);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#050505';})();
+
+/* Damon prominent at hero side, BW; kill remaining inline reds */
+(()=>{const s=document.createElement('style');s.textContent='.fog,.stars,.crow{filter:grayscale(1)!important}.ember{background:#e8e8e8!important;box-shadow:0 0 14px #fff!important}.hero{position:relative}.damon-side{position:absolute;right:clamp(10px,4vw,64px);top:50%;transform:translateY(-50%) rotate(2deg);z-index:3;width:min(300px,26vw);margin:0;border:2px solid #f2f2f2;box-shadow:10px 10px 0 #8a8a8a,0 30px 70px rgba(0,0,0,.7);background:#000;overflow:hidden}.damon-side img{display:block;width:100%;height:min(430px,52vh);object-fit:cover;filter:grayscale(1) contrast(1.12)}.damon-side figcaption{padding:10px 12px;font-family:Georgia,serif;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#f2f2f2;background:#050505;border-top:1px solid #888}@media(max-width:900px){.damon-side{width:150px;right:12px;top:auto;bottom:18px;transform:rotate(2deg)}.damon-side img{height:190px}}@media(max-width:520px){.damon-side{width:112px;opacity:.94}.damon-side img{height:140px}.damon-side figcaption{font-size:9px;padding:7px}}';document.head.appendChild(s);const hero=document.querySelector('.hero');if(hero&&!hero.querySelector('.damon-side')){const f=document.createElement('figure');f.className='damon-side';f.innerHTML='<img src="damon.jpg" alt="Damon Salvatore" decoding="async"><figcaption>Damon · Mystic Falls</figcaption>';hero.appendChild(f);}})();
