@@ -86,3 +86,6 @@ html{scroll-snap-type:y proximity}section{scroll-snap-align:start}
 h2{position:relative}
 .glass{background:linear-gradient(155deg,rgba(255,150,130,.14),rgba(20,2,8,.55));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px)}
 @media(max-width:640px){.ring-item{backface-visibility:hidden}.expand-video{height:44vh}.marquee-track{animation-duration:20s}}
+
+/* Hero text must never stay hidden if an animation is interrupted */
+.hero,.hero>*,.page-hero,.page-hero>*{opacity:1!important}
