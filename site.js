@@ -51,7 +51,7 @@ if(!reduced){
  const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
  const go=()=>load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(()=>load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js')).then(()=>{
   gsap.registerPlugin(ScrollTrigger);
-  if(!isHome){gsap.from('nav',{y:-46,opacity:0,duration:.9,ease:'power3.out'});gsap.from('.page-hero > *',{y:44,opacity:0,duration:1,stagger:.09,ease:'power3.out',clearProps:'opacity'})}
+  if(!isHome){gsap.from('nav',{y:-46,opacity:0,duration:.9,ease:'power3.out'});gsap.from('.page-hero > *',{y:44,opacity:0,duration:1,stagger:.09,ease:'power3.out',clearProps:'all'})}
   gsap.utils.toArray('.pr-card').forEach((c,i)=>gsap.from(c,{y:56,opacity:0,rotateY:-14,duration:.8,delay:(i%4)*.08,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 94%'}}));
   gsap.utils.toArray('.ring-wrap').forEach(w=>gsap.from(w,{scale:.86,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:w,start:'top 90%'}}));
  }).catch(()=>{});
@@ -103,7 +103,7 @@ const boot=async()=>{
   gsap.utils.toArray('h2 .split-char').length&&gsap.utils.toArray('h2').forEach(h=>gsap.from(h.querySelectorAll('.split-char'),{y:26,opacity:0,rotateX:-70,stagger:.035,duration:.7,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
   gsap.to('.hero-bg,.hero-video',{yPercent:14,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom top',scrub:1.2}});
   gsap.to('.moon',{y:180,x:-40,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom top',scrub:1.4}});
-  if(hero)gsap.to(hero,{opacity:.25,y:-50,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:1}});
+  if(hero)gsap.to(hero,{y:-24,ease:'none',scrollTrigger:{trigger:hero,start:'bottom 85%',end:'bottom top',scrub:1}});
   gsap.utils.toArray('.expand-video').forEach(v=>gsap.fromTo(v,{scale:.84,clipPath:'inset(8% 10% 8% 10% round 32px)'},{scale:1,clipPath:'inset(0% 0% 0% 0% round 24px)',ease:'none',scrollTrigger:{trigger:v,start:'top 92%',end:'top 32%',scrub:1}}));
   gsap.utils.toArray('.bigstat').forEach(s=>gsap.fromTo(s,{scale:.94},{scale:1,ease:'none',scrollTrigger:{trigger:s,start:'top 95%',end:'top 45%',scrub:1}}));
   /* Horizontal PR scroll-jacking on desktop; native drag/swipe on mobile */
