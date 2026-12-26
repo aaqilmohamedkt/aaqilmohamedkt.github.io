@@ -6,7 +6,7 @@
 document.documentElement.classList.add('js');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const FAST_VIDEO='mystic-falls-hero-loop.mp4';
+const FAST_VIDEO='damon-collage-hero-loop-web.mp4';
 /* Swap heavy media for fast assets + Damon avatar/brand (replaces heart logo) */
 document.querySelectorAll('video').forEach(v=>{v.poster='hero2.webp';if(v.dataset.src)v.dataset.src=FAST_VIDEO;if(v.src&&v.src.includes('mystic-falls'))v.src=FAST_VIDEO});
 document.querySelectorAll('img[data-lightbox]').forEach(img=>{img.src='hero2.webp';img.dataset.lightbox='hero2.webp'});
@@ -16,7 +16,7 @@ const avatar=document.querySelector('.avatar');
 if(avatar)avatar.innerHTML='<img src="damon.jpg" alt="Damon Salvatore" width="104" height="104" decoding="async">';
 /* Fast hero video: 885KB, poster first, idle start, pause when hidden */
 const video=document.querySelector('.hero-video');
-if(video&&innerWidth>820&&!reduced&&!(navigator.connection&&navigator.connection.saveData)){
+if(video&&!reduced&&!(navigator.connection&&navigator.connection.saveData)){
  const start=()=>{if(!video.src){video.src=FAST_VIDEO;video.load()}video.play().catch(()=>{})};
  video.addEventListener('playing',()=>video.classList.add('playing'),{once:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else if(video.src)video.play().catch(()=>{})});
