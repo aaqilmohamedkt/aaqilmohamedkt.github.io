@@ -6,7 +6,7 @@
 document.documentElement.classList.add('js');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const FAST_VIDEO='damon-collage-hero-loop-web.mp4';
+const FAST_VIDEO='damon-series-scene-hero-loop-web.mp4';
 /* Swap heavy media for fast assets + Damon avatar/brand (replaces heart logo) */
 document.querySelectorAll('video').forEach(v=>{v.poster='hero2.webp';if(v.dataset.src)v.dataset.src=FAST_VIDEO;if(v.src&&v.src.includes('mystic-falls'))v.src=FAST_VIDEO});
 document.querySelectorAll('img[data-lightbox]').forEach(img=>{img.src='hero2.webp';img.dataset.lightbox='hero2.webp'});
