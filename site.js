@@ -104,3 +104,6 @@ const nav=document.querySelector('nav');const onNav=()=>nav&&nav.classList.toggl
 document.querySelectorAll('a[href^="http"]').forEach(a=>{if(!a.href.includes(location.hostname)){a.rel='noopener noreferrer'}});
 const track=document.querySelector('.marquee-track');if(track){const w='MYSTIC FALLS ✦ DAMON ✦ CROWS ✦ THE RING ✦ BOURBON ✦ SALVATORE MANSION ✦ NEWSPAPER ✦ BLOOD MOON ✦ 107 MERGED PRS ✦ ';track.innerHTML=`<span>${w.repeat(2)}</span><span>${w.repeat(2)}</span>`}
 })();
+
+/* Monochrome: white moon, silver 3D, no red anywhere */
+(()=>{const s=document.createElement('style');s.textContent='#webgl,canvas{filter:grayscale(1) contrast(1.06)!important}img,video{filter:grayscale(1) contrast(1.05)}';document.head.appendChild(s);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#050505';})();
